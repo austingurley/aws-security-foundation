@@ -1,6 +1,8 @@
 # AWS Security Foundation
 
-Terraform for the logging layer of a cloud SOC lab. It records AWS API activity in every Region, stores it securely, and makes it searchable. [`aws-detection-lab`](../aws-detection-lab) builds threat detections on top.
+[![checks](https://github.com/austingurley/aws-security-foundation/actions/workflows/checks.yml/badge.svg)](https://github.com/austingurley/aws-security-foundation/actions/workflows/checks.yml)
+
+Terraform for the logging layer of a cloud SOC lab. It records AWS API activity in every Region, stores it securely, and makes it searchable. [`aws-detection-lab`](https://github.com/austingurley/aws-detection-lab) builds threat detections on top.
 
 ```mermaid
 flowchart LR
@@ -25,6 +27,7 @@ flowchart LR
 - **Multi-Region trail:** IAM activity is recorded in `us-east-1`. A trail covering only `us-east-2` would miss changes to users, roles and access keys.
 - **Management events only:** the first copy is free. The trade-off is no visibility into individual S3 object reads.
 - **S3-managed encryption:** avoids the $1 monthly cost of a customer-managed KMS key, at the cost of key-level access control and auditing.
+- **Automated checks:** every push runs formatting, validation and a Checkov security scan. [`.checkov.yaml`](.checkov.yaml) explains each skipped check.
 
 ## Deploy
 
